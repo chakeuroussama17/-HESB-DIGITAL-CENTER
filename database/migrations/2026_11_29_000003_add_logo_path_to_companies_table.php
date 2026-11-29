@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            // Path relative to public/, e.g. images/logos/HAUTO.png
+            $table->string('logo_path')->nullable()->after('color');
+        });
+
+        // Link the logos shipped in public/images/logos/{CODE}.png to existing companies.
+        foreach (DB::table('companies')->get(['id', 'code']) as $c) {
+            $path = 'images/logos/'.strtoupper($c->code).'.png';
+            if (is_file(public_path($path))) {
+                DB::table('companies')->where('id', $c->id)->update(['logo_path' => $path]);
+            }
+        }
+    }
+
+    public function down(): void
+    {
+        Schema::table('companies', function (Blueprint $table) {
+            $table->dropColumn('logo_path');
+        });
+    }
+};

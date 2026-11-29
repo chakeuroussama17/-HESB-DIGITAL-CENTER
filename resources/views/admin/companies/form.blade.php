@@ -1,5 +1,5 @@
 <x-layouts.app :title="$company->exists ? 'Edit '.$company->name : 'Add company'" section="Administration">
-    <form method="POST" action="{{ $company->exists ? route('admin.companies.update', $company) : route('admin.companies.store') }}" class="card max-w-2xl space-y-5">
+    <form method="POST" action="{{ $company->exists ? route('admin.companies.update', $company) : route('admin.companies.store') }}" enctype="multipart/form-data" class="card max-w-2xl space-y-5">
         @csrf
         @if ($company->exists) @method('PUT') @endif
         <div>
@@ -17,6 +17,22 @@
                 <div class="flex items-center gap-3">
                     <input id="color" name="color" type="color" value="{{ old('color', $company->color) }}" class="h-[50px] w-20 rounded-card border border-line bg-field p-1 cursor-pointer">
                     <span class="text-xs text-ink-muted">Identifies the company in charts and lists.</span>
+                </div>
+            </div>
+        </div>
+        <div>
+            <label for="logo" class="label">Logo</label>
+            <div class="flex flex-wrap items-center gap-4">
+                <x-company-logo :company="$company" size="xl" />
+                <div class="min-w-0 space-y-2">
+                    <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp"
+                           class="block text-sm text-ink-muted file:mr-3 file:rounded-control file:border-0 file:bg-brand-300 file:px-4 file:py-2 file:text-xs file:font-bold file:text-white file:cursor-pointer">
+                    <p class="text-xs text-ink-muted">PNG, JPG or WebP, up to 2 MB. A wide logo on a white or transparent background looks best.</p>
+                    @if ($company->logo_path)
+                        <label class="flex items-center gap-2 text-xs cursor-pointer">
+                            <input type="checkbox" name="remove_logo" value="1" class="size-4 accent-brand-300"> Remove logo (show initials instead)
+                        </label>
+                    @endif
                 </div>
             </div>
         </div>

@@ -29,6 +29,11 @@ class DatabaseSeeder extends Seeder
             $company = Company::updateOrCreate(['code' => $code], [
                 'name' => $name, 'color' => $color, 'is_active' => true, 'in_group_total' => $row[3] ?? true,
             ]);
+            // Shipped logo (public/images/logos/{CODE}.png), unless an admin already uploaded one.
+            $logo = "images/logos/{$code}.png";
+            if (! $company->logo_path && is_file(public_path($logo))) {
+                $company->update(['logo_path' => $logo]);
+            }
 
             User::updateOrCreate(['email' => Str::lower($code).'@hesb.test'], [
                 'name' => "{$name} Finance",

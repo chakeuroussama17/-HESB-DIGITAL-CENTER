@@ -50,7 +50,7 @@
                         <tr class="hover:bg-card-muted/50">
                             <th scope="row" class="td !pl-[22px] text-left">
                                 <span class="flex items-center gap-2 font-bold">
-                                    <span class="size-2.5 rounded-full" style="background: {{ $c->color }}"></span>{{ $c->name }}
+                                    <x-company-logo :company="$c" size="xs" />{{ $c->name }}
                                     @if ($locked[$c->id])<x-icon name="lock" class="size-3.5 text-ink-muted" title="Month locked" />@endif
                                 </span>
                             </th>

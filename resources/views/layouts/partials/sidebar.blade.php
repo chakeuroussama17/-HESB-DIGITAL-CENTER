@@ -35,7 +35,7 @@
         $sections
     ));
     $companies = $user->isGroupLevel()
-        ? \App\Models\Company::active()->orderBy('name')->get(['id', 'name', 'code', 'color', 'in_group_total'])
+        ? \App\Models\Company::active()->orderBy('name')->get(['id', 'name', 'code', 'color', 'logo_path', 'in_group_total'])
         : collect();
     $currentCompany = request()->route('company');
     // Unread discussions badge (one small query per page).
@@ -95,7 +95,7 @@
                             'bg-card shadow-card font-bold text-ink' => $active,
                             'text-ink-muted hover:text-ink' => ! $active,
                         ])>
-                            <span class="size-2.5 rounded-full shrink-0" style="background: {{ $c->color }}"></span>
+                            <x-company-logo :company="$c" size="xs" />
                             <span class="truncate">{{ $c->name }}</span>
                             @unless ($c->in_group_total)<span class="ml-auto badge-muted !px-1.5 !py-0.5 !text-[9px]" title="Headquarters: not in group totals">HQ</span>@endunless
                         </a>
@@ -108,7 +108,11 @@
 
 {{-- Purity's "Need help?" card, repurposed per role --}}
 <div class="mt-6 rounded-card p-4 text-white bg-banner relative overflow-hidden">
-    <span class="icon-tile size-9 bg-white text-brand-400 mb-3"><x-icon name="{{ $user->isCeo() ? 'eye' : 'sparkles' }}" /></span>
+    @if ($user->isCompanyUser() && $user->company)
+        <x-company-logo :company="$user->company" size="lg" class="mb-3" />
+    @else
+        <span class="icon-tile size-9 bg-white text-brand-400 mb-3"><x-icon name="{{ $user->isCeo() ? 'eye' : 'sparkles' }}" /></span>
+    @endif
     @if ($user->isCeo())
         <p class="text-sm font-bold">Read-only access</p>
         <p class="text-xs text-white/70 mt-0.5">View every company and comment in Discussions. Editing figures is reserved for HESB Admin.</p>

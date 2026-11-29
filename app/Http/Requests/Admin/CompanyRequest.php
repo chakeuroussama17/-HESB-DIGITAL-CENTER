@@ -18,6 +18,7 @@ class CompanyRequest extends FormRequest
             'code' => strtoupper(trim((string) $this->input('code'))),
             'is_active' => $this->boolean('is_active'),
             'in_group_total' => $this->boolean('in_group_total'),
+            'remove_logo' => $this->boolean('remove_logo'),
         ]);
     }
 
@@ -31,6 +32,9 @@ class CompanyRequest extends FormRequest
             'color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'is_active' => ['boolean'],
             'in_group_total' => ['boolean'],
+            // `image` rejects SVG (scriptable); keep logos to plain raster formats.
+            'logo' => ['nullable', 'file', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:max_width=6000,max_height=6000'],
+            'remove_logo' => ['boolean'],
         ];
     }
 }

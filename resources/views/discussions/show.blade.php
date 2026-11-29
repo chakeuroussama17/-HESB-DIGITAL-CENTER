@@ -18,7 +18,7 @@
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white/80">
-                        <span class="size-2.5 rounded-full" style="background: {{ $discussion->company->color }}"></span>{{ $discussion->company->name }}
+                        <x-company-logo :company="$discussion->company" size="sm" />{{ $discussion->company->name }}
                     </span>
                     <span class="badge bg-white/15 text-white"><x-icon :name="$kindIcon" class="size-3" />{{ $kindLabel }}</span>
                     @if ($discussion->isOpen())

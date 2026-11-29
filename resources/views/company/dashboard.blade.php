@@ -27,7 +27,7 @@
                     {{ $user->isCompanyUser() ? 'Welcome back, '.\Illuminate\Support\Str::before($user->name, ' ') : 'Company drill-down' }}
                 </p>
                 <h2 class="mt-1 text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                    <span class="size-3 rounded-full" style="background: {{ $company->color }}"></span>{{ $company->name }}
+                    <x-company-logo :company="$company" size="lg" class="shadow-card" />{{ $company->name }}
                 </h2>
                 <p class="mt-2 text-sm text-white/70">
                     Performance {{ $year }} · as of {{ $asOf->subDay()->format('j M Y') }} · RM '000

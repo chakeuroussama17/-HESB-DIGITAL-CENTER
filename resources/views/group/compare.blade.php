@@ -59,7 +59,7 @@
                             </td>
                             <td class="td">
                                 <a href="{{ route('group.companies.dashboard', $r['company']) }}" class="flex items-center gap-2 font-bold whitespace-nowrap hover:text-brand-300">
-                                    <span class="size-2.5 rounded-full" style="background: {{ $r['company']->color }}"></span>{{ $r['company']->name }}
+                                    <x-company-logo :company="$r['company']" size="sm" accent />{{ $r['company']->name }}
                                 </a>
                             </td>
                             @foreach ($r['metrics'] as $code => $m)

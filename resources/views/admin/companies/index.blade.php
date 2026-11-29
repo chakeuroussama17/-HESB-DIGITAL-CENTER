@@ -19,7 +19,7 @@
                     <tr class="{{ $c->is_active ? '' : 'opacity-60' }}">
                         <td class="td !pl-[22px]">
                             <span class="flex items-center gap-3 font-bold">
-                                <span class="grid place-items-center size-9 rounded-control text-white text-xs font-black" style="background: {{ $c->color }}">{{ mb_substr($c->code, 0, 2) }}</span>
+                                <x-company-logo :company="$c" size="md" />
                                 {{ $c->name }}
                             </span>
                         </td>

@@ -75,7 +75,7 @@
                             <td class="td !pl-[22px] text-ink-muted font-bold">{{ $i + 1 }}</td>
                             <td class="td">
                                 <a href="{{ route('group.companies.dashboard', $s['company']) }}" class="flex items-center gap-2 font-bold hover:text-brand-300">
-                                    <span class="size-2.5 rounded-full" style="background: {{ $s['company']->color }}"></span>{{ $s['company']->name }}
+                                    <x-company-logo :company="$s['company']" size="sm" accent />{{ $s['company']->name }}
                                 </a>
                             </td>
                             <td class="td text-right font-semibold">{{ Money::format($k['total_revenue']['actual']) }}</td>

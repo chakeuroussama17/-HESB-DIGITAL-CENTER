@@ -47,7 +47,7 @@
                     @foreach ($companies as $c)
                         <tr>
                             <th scope="row" class="td !pl-[22px] text-left whitespace-nowrap">
-                                <span class="flex items-center gap-2"><span class="size-2.5 rounded-full" style="background: {{ $c->color }}"></span>{{ $c->name }}</span>
+                                <span class="flex items-center gap-2"><x-company-logo :company="$c" size="xs" />{{ $c->name }}</span>
                             </th>
                             @foreach (range(1, 12) as $m)
                                 @php $st = $companyState($c->id, $m); @endphp

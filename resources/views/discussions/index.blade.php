@@ -64,7 +64,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                             @if ($hq)
                                 <span class="inline-flex items-center gap-1.5 text-xs font-bold">
-                                    <span class="size-2 rounded-full" style="background: {{ $d->company->color }}"></span>{{ $d->company->name }}
+                                    <x-company-logo :company="$d->company" size="xs" />{{ $d->company->name }}
                                 </span>
                             @endif
                             <span class="{{ $kindClass }}"><x-icon :name="$kindIcon" class="size-3" />{{ $kindLabel }}</span>

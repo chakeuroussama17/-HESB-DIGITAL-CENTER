@@ -14,7 +14,7 @@
             @php $c = $row['company']; $done = $row['months'] === 12; @endphp
             <a href="{{ route('group.amp.show', ['company' => $c->id, 'year' => $year]) }}" class="card group hover:shadow-pop transition">
                 <div class="flex items-center gap-3">
-                    <span class="grid place-items-center size-10 rounded-control text-white text-xs font-black" style="background: {{ $c->color }}">{{ mb_substr($c->code, 0, 2) }}</span>
+                    <x-company-logo :company="$c" size="md" />
                     <div class="min-w-0">
                         <p class="font-bold truncate">{{ $c->name }}</p>
                         <p class="text-xs text-ink-muted">{{ $row['updated'] ? 'Updated '.\Carbon\Carbon::parse($row['updated'])->diffForHumans() : 'No plan yet' }}</p>
