@@ -1,9 +1,17 @@
 @props(['title' => 'Dashboard', 'section' => 'Pages'])
 @php
     $user = auth()->user();
+    // Each company's pages are tinted with its colour: the company user's own company,
+    // or the company an admin/CEO is looking at. Group pages keep the HESB teal.
+    $themeCompany = $user->isCompanyUser() ? $user->company : (function () {
+        $d = request()->route('discussion');
+        $c = request()->route('company') ?? ($d instanceof \App\Models\Discussion ? $d->company : null);
+        return $c instanceof \App\Models\Company ? $c : (is_numeric($c) ? \App\Models\Company::find($c) : null);
+    })();
+    $accent = $themeCompany && preg_match('/^#[0-9A-Fa-f]{6}$/', (string) $themeCompany->color) ? $themeCompany->color : null;
 @endphp
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" @if ($accent) style="--accent: {{ $accent }}" data-company-theme="{{ $themeCompany->code }}" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

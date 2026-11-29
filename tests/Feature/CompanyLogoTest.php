@@ -86,4 +86,16 @@ class CompanyLogoTest extends TestCase
         ]))->assertForbidden();
         $this->assertNull($a->fresh()->logo_path);
     }
+
+    #[Test]
+    public function company_pages_use_the_company_colour_and_group_pages_keep_the_default(): void
+    {
+        $w = $this->world();
+        $w['a']->update(['color' => '#9F7AEA']);
+        $w['b']->update(['color' => '#ED8936']);
+
+        $this->actingAs($w['userA']->fresh())->get('/dashboard')->assertSee('style="--accent: #9F7AEA"', false);
+        $this->actingAs($w['admin'])->get(route('group.companies.dashboard', $w['b']))->assertSee('style="--accent: #ED8936"', false);
+        $this->actingAs($w['admin'])->get('/group')->assertOk()->assertDontSee('--accent:', false);
+    }
 }

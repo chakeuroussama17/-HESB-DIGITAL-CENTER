@@ -19,7 +19,7 @@
     {{-- Gradient banner --}}
     <section class="bg-banner rounded-card p-6 sm:p-8 text-white relative overflow-hidden">
         <svg class="absolute right-0 bottom-0 h-full opacity-20 pointer-events-none" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 160 C80 120 140 170 220 120 S340 60 400 80 L400 200 L0 200Z" fill="#4FD1C5"/>
+            <path d="M0 160 C80 120 140 170 220 120 S340 60 400 80 L400 200 L0 200Z" class="fill-brand-300"/>
         </svg>
         <div class="relative flex flex-wrap items-end gap-6">
             <div class="min-w-0">

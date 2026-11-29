@@ -13,9 +13,14 @@
  * works in light and dark mode.
  */
 :root {
-    --bg: #f8f9fa;
+    /*
+     * Accent: HESB teal by default. On a company's pages the layout sets
+     * --accent to that company's colour, so each company gets its own tint.
+     */
+    --accent: #4fd1c5;
+    --bg: color-mix(in oklab, #f8f9fa 95%, var(--accent));
     --card: #ffffff;
-    --card-muted: #f7fafc;
+    --card-muted: color-mix(in oklab, #f7fafc 96%, var(--accent));
     --line: #e2e8f0;
     --ink: #2d3748;
     --ink-soft: #718096;
@@ -27,9 +32,9 @@
 }
 
 .dark {
-    --bg: #141824;
-    --card: #1f2535;
-    --card-muted: #262d40;
+    --bg: color-mix(in oklab, #141824 94%, var(--accent));
+    --card: color-mix(in oklab, #1f2535 96%, var(--accent));
+    --card-muted: color-mix(in oklab, #262d40 95%, var(--accent));
     --line: #2d3548;
     --ink: #f7fafc;
     --ink-soft: #cbd5e0;
@@ -55,15 +60,15 @@
     --color-field: var(--field);
     --color-derived: var(--derived);
 
-    /* Brand: Chakra teal, Purity primary is teal.300 */
-    --color-brand-50: #e6fffa;
-    --color-brand-100: #b2f5ea;
-    --color-brand-200: #81e6d9;
-    --color-brand-300: #4fd1c5;
-    --color-brand-400: #38b2ac;
-    --color-brand-500: #319795;
-    --color-brand-600: #2c7a7b;
-    --color-brand-700: #285e61;
+    /* Brand scale built from --accent (teal.300 by default, the company colour on company pages) */
+    --color-brand-50: color-mix(in oklab, var(--accent) 12%, white);
+    --color-brand-100: color-mix(in oklab, var(--accent) 35%, white);
+    --color-brand-200: color-mix(in oklab, var(--accent) 70%, white);
+    --color-brand-300: var(--accent);
+    --color-brand-400: color-mix(in oklab, var(--accent) 86%, black);
+    --color-brand-500: color-mix(in oklab, var(--accent) 74%, black);
+    --color-brand-600: color-mix(in oklab, var(--accent) 60%, black);
+    --color-brand-700: color-mix(in oklab, var(--accent) 45%, black);
 
     /* Status */
     --color-good: #48bb78;
@@ -109,7 +114,7 @@
 /* Purity's signature dark gradient (Active Users / banner cards) */
 @utility bg-banner {
     background-image:
-        radial-gradient(120% 140% at 100% 0%, rgba(79, 209, 197, 0.35) 0%, rgba(79, 209, 197, 0) 55%),
+        radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--accent) 38%, transparent) 0%, transparent 55%),
         linear-gradient(81.62deg, #313860 2.25%, #151928 79.87%);
 }
 

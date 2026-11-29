@@ -20,7 +20,7 @@
 @endphp
 <svg width="{{ $width }}" height="{{ $height }}" viewBox="0 0 {{ $width }} {{ $height }}" {{ $attributes->merge(['class' => 'overflow-visible']) }} aria-hidden="true">
     @foreach ($segments as $pts)
-        <polyline points="{{ implode(' ', $pts) }}" fill="none" stroke="#4FD1C5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="{{ implode(' ', $pts) }}" fill="none" class="stroke-brand-300" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     @endforeach
     @if ($segments)
         @php $lastSeg = $segments[array_key_last($segments)]; [$lx, $ly] = explode(',', $lastSeg[array_key_last($lastSeg)]); @endphp
