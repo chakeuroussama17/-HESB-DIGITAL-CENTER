@@ -63,7 +63,7 @@ final class ExportService
             $k['total_revenue']['actual'], $k['total_revenue']['amp'], $k['total_revenue']['pct'],
             $k['gross_profit']['actual'], $k['gross_profit']['amp'], $k['gross_profit']['pct'],
             $k['pbt']['actual'], $k['pbt']['amp'], $k['pbt']['pct'],
-            $k['gross_margin']['actual'], $k['gross_margin']['amp'],
+            $k['ebitda']['actual'], $k['ebitda']['amp'], $k['ebitda']['pct'],
         ];
 
         $rows = $companies->map(fn ($c) => $row($c->name, $this->performance->headline($c, $year)['kpis']))->all();
@@ -72,8 +72,8 @@ final class ExportService
         return [
             'title' => "Group performance YTD {$year} (RM '000)"
                 .(($hq = Company::excludedFromGroup())->isNotEmpty() ? ' · excludes '.$hq->pluck('name')->join(', ') : ''),
-            'headers' => ['Company', 'Revenue', 'Revenue AMP', 'Revenue % AMP', 'Gross Profit', 'GP AMP', 'GP % AMP', 'PBT', 'PBT AMP', 'PBT % AMP', 'GM %', 'GM % AMP'],
-            'numeric' => range(1, 11),
+            'headers' => ['Company', 'Revenue', 'Revenue AMP', 'Revenue % AMP', 'Gross Profit', 'GP AMP', 'GP % AMP', 'PBT', 'PBT AMP', 'PBT % AMP', 'EBITDA', 'EBITDA AMP', 'EBITDA % AMP'],
+            'numeric' => range(1, 12),
             'rows' => $rows,
             'boldLast' => true,
         ];

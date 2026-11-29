@@ -129,4 +129,21 @@ class FinancialCalculatorTest extends TestCase
         $this->assertArrayNotHasKey('gross_profit', $def['inputs']);
         $this->assertSame(FinancialCalculator::DERIVED, $def['derived']);
     }
+
+    #[Test]
+    public function ebitda_adds_finance_cost_and_depreciation_back_to_pbt(): void
+    {
+        $r = $this->calc->compute($this->lines, [
+            'revenue' => '1000.00',
+            'direct_materials' => '500.00',
+            'depreciation' => '80.00',
+            'admin_exp' => '100.00',
+            'finance_cost' => '20.00',
+        ]);
+
+        $this->assertSame('300.00', $r['pbt']);    // 1000 − 580 − 100 − 20
+        $this->assertSame('400.00', $r['ebitda']); // 300 + 20 + 80
+        $this->assertNull($this->calc->compute($this->lines, [])['ebitda']);
+        $this->assertNotContains('ebitda', FinancialCalculator::DERIVED); // not a grid row
+    }
 }

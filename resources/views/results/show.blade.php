@@ -118,7 +118,7 @@
                     <header class="px-[22px] pt-[22px] pb-3 flex items-center gap-3">
                         <span class="icon-tile size-9 bg-brand-300 text-white"><x-icon name="chart" class="size-4" /></span>
                         <h3 class="text-base font-bold">{{ MonthlyResult::METRICS[$metric] }}</h3>
-                        @if ($metric === 'ebitda')<span class="badge-muted ml-auto">stored · not on dashboards</span>@endif
+
                     </header>
                     <table class="w-full text-sm tabular">
                         <thead>

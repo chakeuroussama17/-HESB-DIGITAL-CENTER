@@ -48,7 +48,7 @@
         <x-gauge :kpi="$kpis['total_revenue']" icon="chart" />
         <x-gauge :kpi="$kpis['gross_profit']" icon="scale" />
         <x-gauge :kpi="$kpis['pbt']" icon="trend-up" />
-        <x-gauge :kpi="$kpis['gross_margin']" icon="target" />
+        <x-gauge :kpi="$kpis['ebitda']" icon="target" />
     </section>
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">

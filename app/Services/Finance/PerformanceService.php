@@ -25,7 +25,7 @@ final class PerformanceService
         'total_revenue' => 'Revenue',
         'gross_profit' => 'Gross Profit',
         'pbt' => 'Profit Before Tax',
-        'gross_margin' => 'Gross Margin',
+        'ebitda' => 'EBITDA',
     ];
 
     public function __construct(private FinancialCalculator $calc) {}
@@ -39,7 +39,7 @@ final class PerformanceService
         $lines = $raw['lines'];
 
         // ---- per company & month: compute metrics, then let reported figures win ----
-        $codes = ['total_revenue', 'gross_profit', 'pbt'];
+        $codes = ['total_revenue', 'gross_profit', 'pbt', 'ebitda'];
         $weekly = [];                         // consolidated weekly inputs (flash)
         $ytd = ['actual' => [], 'amp' => []]; // input-level YTD (cost-overrun advisory)
         $sum = ['actual' => [], 'forecast' => [], 'amp' => []]; // [kind][month][code]
@@ -106,6 +106,7 @@ final class PerformanceService
         }
         $gmAct = $this->calc->grossMargin($ytdActual['gross_profit'], $ytdActual['total_revenue']);
         $gmAmp = $this->calc->grossMargin($ytdAmp['gross_profit'], $ytdAmp['total_revenue']);
+        // Gross margin is no longer a headline card, but the advisory still uses it.
         $kpis['gross_margin'] = [
             'label' => 'Gross Margin', 'isPercent' => true,
             'actual' => $gmAct, 'amp' => $gmAmp,
@@ -129,8 +130,6 @@ final class PerformanceService
                 foreach ($codes as $code) {
                     $series[$code][$kind][] = $v[$code] ?? null;
                 }
-                $series['gross_margin'][$kind][] = isset($v['gross_profit'])
-                    ? $this->calc->grossMargin($v['gross_profit'], $v['total_revenue'] ?? null) : null;
             }
         }
 

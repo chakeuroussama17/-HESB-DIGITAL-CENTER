@@ -6,6 +6,7 @@ use App\Models\AmpTarget;
 use App\Models\Company;
 use App\Models\Entry;
 use App\Models\FinancialLine;
+use App\Models\MonthlyResult;
 use App\Services\Finance\FinanceGuru;
 use App\Services\Finance\PerformanceService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -167,5 +168,31 @@ class DashboardTest extends TestCase
             $this->actingAs($this->w[$role])->get("/group/companies/{$this->w['b']->id}")
                 ->assertOk()->assertSee('Bravo Sdn Bhd')->assertSee('321.00')->assertSee('Company drill-down');
         }
+    }
+
+    #[Test]
+    public function ebitda_replaces_gross_margin_and_reported_figures_take_priority(): void
+    {
+        $a = $this->w['a'];
+        $this->entry($a, 1, 1, 'revenue', '1000.00');
+        $this->entry($a, 1, 1, 'depreciation', '50.00');
+        $this->entry($a, 1, 1, 'finance_cost', '30.00');
+        $this->entry($a, 2, 1, 'revenue', '500.00');
+        // February's EBITDA comes from an uploaded results sheet.
+        MonthlyResult::create(['company_id' => $a->id, 'year' => 2026, 'month' => 2, 'metric' => 'ebitda', 'actual' => '111.00', 'amp' => '100.00']);
+
+        $d = app(PerformanceService::class)->dashboard(collect([$a]), 2026);
+
+        // Jan weekly: PBT 1000 − 50 − 30 = 920, EBITDA = 920 + 30 + 50 = 1,000; Feb reported 111.
+        $this->assertSame('1000.00', $d['chart']['series']['ebitda']['actual'][0]);
+        $this->assertSame('111.00', $d['chart']['series']['ebitda']['actual'][1]);
+        $this->assertSame('1111.00', $d['kpis']['ebitda']['actual']);
+        $this->assertSame('EBITDA', $d['chart']['metrics']['ebitda']);
+        $this->assertArrayNotHasKey('gross_margin', $d['chart']['metrics']);
+        $this->assertArrayHasKey('ebitda', $d['flash']['rows']);
+
+        $this->actingAs($this->w['userA'])->get('/dashboard')->assertOk()
+            ->assertSee('EBITDA')->assertSee('RM 1,111.00')->assertDontSee('Gross Margin');
+        $this->actingAs($this->w['admin'])->get('/group')->assertOk()->assertSee('EBITDA')->assertDontSee('GM %');
     }
 }

@@ -22,6 +22,7 @@ class MonthlyResult extends Model
         'revenue' => 'total_revenue',
         'gross_profit' => 'gross_profit',
         'pbt' => 'pbt',
+        'ebitda' => 'ebitda',
     ];
 
     protected function casts(): array

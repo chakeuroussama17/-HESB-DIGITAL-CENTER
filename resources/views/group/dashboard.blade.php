@@ -34,7 +34,7 @@
         <x-gauge :kpi="$kpis['total_revenue']" icon="chart" />
         <x-gauge :kpi="$kpis['gross_profit']" icon="scale" />
         <x-gauge :kpi="$kpis['pbt']" icon="trend-up" />
-        <x-gauge :kpi="$kpis['gross_margin']" icon="target" />
+        <x-gauge :kpi="$kpis['ebitda']" icon="target" />
     </section>
 
     {{-- Scoreboard --}}
@@ -56,7 +56,7 @@
                         <th class="th w-[180px]">% of AMP</th>
                         <th class="th text-right">Gross Profit</th>
                         <th class="th text-right">PBT</th>
-                        <th class="th text-right">GM %</th>
+                        <th class="th text-right">EBITDA</th>
                         <th class="th">This week</th>
                         <th class="th !pr-[22px]"></th>
                     </tr>
@@ -89,7 +89,7 @@
                             </td>
                             <td class="td text-right {{ $tone($k['gross_profit']['status']) }}">{{ Money::format($k['gross_profit']['actual']) }}</td>
                             <td class="td text-right {{ $tone($k['pbt']['status']) }}">{{ Money::format($k['pbt']['actual']) }}</td>
-                            <td class="td text-right {{ $tone($k['gross_margin']['status']) }}">{{ $k['gross_margin']['actual'] === null ? '–' : $k['gross_margin']['actual'].'%' }}</td>
+                            <td class="td text-right {{ $tone($k['ebitda']['status']) }}">{{ Money::format($k['ebitda']['actual']) }}</td>
                             <td class="td">
                                 @if ($actPending)<span class="badge-bad">Actual pending</span>
                                 @elseif ($fcPending)<span class="badge-warn">Forecast Submission Pending</span>

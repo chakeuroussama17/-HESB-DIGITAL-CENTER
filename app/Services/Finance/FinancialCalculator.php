@@ -14,6 +14,8 @@ use App\Support\Money;
  *   Cost of Sales     = Σ cost-of-sales lines (DM + DL + DOH + D&A + Other Fixed OH + custom)
  *   Gross Profit      = Total Revenue − Cost of Sales
  *   Profit Before Tax = Gross Profit − Σ opex (Admin, S&D) + Σ other income − Σ finance cost
+ *   EBITDA            = Profit Before Tax + Σ finance cost + Depre. & Amort
+ *                       (a dashboard metric only: not a grid row, so not in DERIVED)
  *
  * Costs are stored as positive numbers. Other Income/Expenses is signed (+ income).
  * The same rules are exported to the browser via definition() for live recalculation;
@@ -28,6 +30,11 @@ final class FinancialCalculator
     public const GROSS_PROFIT = 'gross_profit';
 
     public const PBT = 'pbt';
+
+    public const EBITDA = 'ebitda';
+
+    /** Line code of Depreciation & Amortisation, added back for EBITDA. */
+    public const DEPRECIATION = 'depreciation';
 
     public const DERIVED = [self::TOTAL_REVENUE, self::COST_OF_SALES, self::GROSS_PROFIT, self::PBT];
 
@@ -66,7 +73,7 @@ final class FinancialCalculator
         }
 
         if (! $anyValue) {
-            return $result + array_fill_keys(self::DERIVED, null);
+            return $result + array_fill_keys(self::DERIVED, null) + [self::EBITDA => null];
         }
 
         $revenue = Money::add(...$groups[LineGroup::Revenue->value]);
@@ -82,6 +89,7 @@ final class FinancialCalculator
             self::COST_OF_SALES => $cos,
             self::GROSS_PROFIT => $gp,
             self::PBT => $pbt,
+            self::EBITDA => Money::add($pbt, $finance, $values[self::DEPRECIATION] ?? null),
         ];
     }
 
