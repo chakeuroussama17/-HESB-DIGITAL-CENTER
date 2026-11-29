@@ -31,6 +31,7 @@ class AppServiceProvider extends ServiceProvider
             return [Limit::perMinute(5)->by($key), Limit::perMinute(20)->by($request->ip())];
         });
 
+        RateLimiter::for('comments', fn (Request $r) => Limit::perMinute(30)->by($r->user()?->id ?: $r->ip()));
         RateLimiter::for('uploads', fn (Request $r) => Limit::perMinute(20)->by($r->user()?->id ?: $r->ip()));
 
         Password::defaults(fn () => Password::min(10)->letters()->numbers());

@@ -13,8 +13,12 @@ Laravel 13 / PHP 8.3 / Blade + Tailwind 4 + Chart.js. See README.md for setup an
 - **Tenant isolation:** a company user's company always comes from `auth()->user()->company`
   (see `Controller::resolveCompany`). Never read `company_id` from request input for them.
   Group routes take `{company}` and are guarded by `role:` middleware *and* `CompanyPolicy`.
-- **CEO is read-only:** every write route sits under `role:hesb_admin` or a policy the CEO fails.
-  Add a 403 test for any new write route (see `AdminTest::adminEndpoints`).
+- **CEO is read-only for data:** every write route that touches figures, plans, locks, companies
+  or users sits under `role:hesb_admin` or a policy the CEO fails. Add a 403 test for any new
+  write route (see `AdminTest::adminEndpoints`). The one exception is **Discussions**
+  (`/group/discussions…`): the CEO may start, reply to and resolve comments, never data.
+- **Discussions are per company:** `Discussion::visibleTo()` + `DiscussionPolicy`; a company user
+  requesting another company's discussion gets 404.
 - **Writes go through services:** weekly values via `EntryService::saveMonth`, AMP via
   `AmpService::save`. They enforce locks, line ownership and auditing.
 

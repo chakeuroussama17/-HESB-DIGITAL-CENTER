@@ -1,4 +1,4 @@
-@props(['kpi', 'icon' => 'chart'])
+@props(['kpi', 'icon' => 'chart', 'discussUrl' => null])
 @php
     use App\Support\Money;
 
@@ -61,6 +61,14 @@
                 </p>
             @endif
         </div>
-        <p class="col-span-2 text-[11px] text-ink-muted">Full-year AMP: {{ $fmt($kpi['fullYear']) }}</p>
+        <p class="col-span-2 text-[11px] text-ink-muted flex items-center justify-between gap-2">
+            <span>Full-year AMP: {{ $fmt($kpi['fullYear']) }}</span>
+            @if ($discussUrl)
+                <a href="{{ $discussUrl }}" class="inline-flex items-center gap-1 font-bold text-brand-300 hover:underline"
+                   aria-label="Discuss {{ $kpi['label'] }} with the company">
+                    <x-icon name="chat" class="size-3.5" /> Discuss
+                </a>
+            @endif
+        </p>
     </footer>
 </article>

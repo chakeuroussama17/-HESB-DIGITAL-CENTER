@@ -47,5 +47,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(SampleDataSeeder::class);
+        $this->call(DemoDiscussionSeeder::class);
     }
 }

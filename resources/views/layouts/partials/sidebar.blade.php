@@ -9,12 +9,14 @@
             ['entries.edit', 'Forecast & Actual', 'table', 'entries.*'],
             ['results.show', 'Monthly Results', 'upload', 'results.*'],
             ['amp.show', 'AMP Plan', 'target', 'amp.*'],
+            ['discussions.index', 'Discussions', 'chat', 'discussions.*'],
         ];
     } else {
         $sections['Group'] = [
             ['group.dashboard', 'Group Dashboard', 'home', 'group.dashboard'],
             ['group.compare', 'Company Comparison', 'chart', 'group.compare'],
             ['group.tracker', 'Submission Tracker', 'grid', 'group.tracker'],
+            ['group.discussions.index', 'Discussions', 'chat', 'group.discussions.*'],
         ];
         if ($user->isAdmin()) {
             $sections['Administration'] = [
@@ -36,6 +38,12 @@
         ? \App\Models\Company::active()->orderBy('name')->get(['id', 'name', 'code', 'color', 'in_group_total'])
         : collect();
     $currentCompany = request()->route('company');
+    // Unread discussions badge (one small query per page).
+    $badges = ['discussions.index' => 0, 'group.discussions.index' => 0];
+    if (Route::has('discussions.index')) {
+        $unread = \App\Models\Discussion::unreadFor($user)->count();
+        $badges[$user->isCompanyUser() ? 'discussions.index' : 'group.discussions.index'] = $unread;
+    }
 @endphp
 
 <a href="{{ route('home') }}" class="flex items-center gap-3 px-3 pb-6">
@@ -64,6 +72,10 @@
                                 <x-icon :name="$icon" class="size-4" />
                             </span>
                             {{ $label }}
+                            @if (($badges[$route] ?? 0) > 0)
+                                <span class="ml-auto grid place-items-center min-w-5 h-5 px-1.5 rounded-full bg-bad text-white text-[10px] font-bold"
+                                      aria-label="{{ $badges[$route] }} unread">{{ $badges[$route] }}</span>
+                            @endif
                         </a>
                     </li>
                 @endforeach
@@ -99,7 +111,7 @@
     <span class="icon-tile size-9 bg-white text-brand-400 mb-3"><x-icon name="{{ $user->isCeo() ? 'eye' : 'sparkles' }}" /></span>
     @if ($user->isCeo())
         <p class="text-sm font-bold">Read-only access</p>
-        <p class="text-xs text-white/70 mt-0.5">You can view every company. Editing is reserved for HESB Admin.</p>
+        <p class="text-xs text-white/70 mt-0.5">View every company and comment in Discussions. Editing figures is reserved for HESB Admin.</p>
     @elseif ($user->isAdmin())
         <p class="text-sm font-bold">HESB Admin</p>
         <p class="text-xs text-white/70 mt-0.5">Full edit rights across all companies.</p>

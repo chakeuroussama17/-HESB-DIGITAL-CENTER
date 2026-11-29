@@ -50,6 +50,12 @@ class CompanyPolicy
         return $this->enterData($user, $company);
     }
 
+    /** Start a discussion with a company: CEO and HESB Admin. */
+    public function startDiscussion(User $user, Company $company): bool
+    {
+        return $user->isGroupLevel() && $company->is_active;
+    }
+
     /** Set Annual Management Plan targets. */
     public function manageAmp(User $user, Company $company): bool
     {

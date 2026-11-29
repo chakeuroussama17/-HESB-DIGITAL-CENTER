@@ -6,6 +6,13 @@
     $entriesUrl = PortalRoute::to('entries.edit', $company, ['year' => $flash['fc1']['year'], 'month' => $flash['fc1']['month']]);
     $ampUrl = Route::has('amp.show') ? PortalRoute::to('amp.show', $company, ['year' => $year]) : null;
     $pending = count($flash['pendingForecast']) > 0;
+    // HQ: "Discuss" on each gauge opens a new discussion pre-filled with that figure.
+    $discuss = fn (string $metric) => $user->can('startDiscussion', $company)
+        ? route('group.discussions.index', ['company' => $company->id, 'metric' => $metric, 'year' => $year]).'#new'
+        : null;
+    $discussionsUrl = $user->isCompanyUser()
+        ? route('discussions.index')
+        : route('group.discussions.index', ['company' => $company->id]);
 @endphp
 
 <x-layouts.app :title="$user->isCompanyUser() ? 'Dashboard' : $company->name" :section="$user->isCompanyUser() ? 'Company' : 'Companies'">
@@ -45,10 +52,10 @@
 
     {{-- Gauges --}}
     <section class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key figures">
-        <x-gauge :kpi="$kpis['total_revenue']" icon="chart" />
-        <x-gauge :kpi="$kpis['gross_profit']" icon="scale" />
-        <x-gauge :kpi="$kpis['pbt']" icon="trend-up" />
-        <x-gauge :kpi="$kpis['ebitda']" icon="target" />
+        <x-gauge :kpi="$kpis['total_revenue']" icon="chart" :discuss-url="$discuss('total_revenue')" />
+        <x-gauge :kpi="$kpis['gross_profit']" icon="scale" :discuss-url="$discuss('gross_profit')" />
+        <x-gauge :kpi="$kpis['pbt']" icon="trend-up" :discuss-url="$discuss('pbt')" />
+        <x-gauge :kpi="$kpis['ebitda']" icon="target" :discuss-url="$discuss('ebitda')" />
     </section>
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
@@ -97,6 +104,8 @@
             </a>
         </div>
     </div>
+
+    @include('discussions.partials.card')
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
         @include('dashboard.partials.flash', ['class' => 'xl:col-span-2'])

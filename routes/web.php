@@ -10,6 +10,7 @@ use App\Http\Controllers\AmpController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\CompanyDashboardController;
+use App\Http\Controllers\DiscussionController;
 use App\Http\Controllers\EntryController;
 use App\Http\Controllers\FinancialLineController;
 use App\Http\Controllers\Group\ComparisonController;
@@ -34,6 +35,7 @@ Route::pattern('month', '0?[1-9]|1[0-2]');
 Route::pattern('company', '[0-9]+');
 Route::pattern('line', '[0-9]+');
 Route::pattern('user', '[0-9]+');
+Route::pattern('discussion', '[0-9]+');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -72,6 +74,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::post('/results/upload', [ResultsController::class, 'upload'])->middleware('throttle:uploads')->name('results.upload');
         Route::post('/results/confirm', [ResultsController::class, 'confirm'])->name('results.confirm');
         Route::post('/results/cancel', [ResultsController::class, 'cancel'])->name('results.cancel');
+
+        // Discussions with HQ: own company only (others return 404)
+        Route::get('/discussions', [DiscussionController::class, 'index'])->name('discussions.index');
+        Route::get('/discussions/{discussion}', [DiscussionController::class, 'show'])->name('discussions.show');
+        Route::post('/discussions/{discussion}/replies', [DiscussionController::class, 'reply'])->middleware('throttle:comments')->name('discussions.reply');
     });
 
     /* ---------------- Group: admin + CEO (read) ---------------- */
@@ -79,6 +86,13 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/', [GroupDashboardController::class, 'show'])->name('dashboard');
         Route::get('/compare', [ComparisonController::class, 'show'])->name('compare');
         Route::get('/tracker', [TrackerController::class, 'show'])->name('tracker');
+
+        /* Discussions: the one place the CEO may write (comments only, never figures). */
+        Route::get('/discussions', [DiscussionController::class, 'index'])->name('discussions.index');
+        Route::post('/discussions', [DiscussionController::class, 'store'])->middleware('throttle:comments')->name('discussions.store');
+        Route::get('/discussions/{discussion}', [DiscussionController::class, 'show'])->name('discussions.show');
+        Route::post('/discussions/{discussion}/replies', [DiscussionController::class, 'reply'])->middleware('throttle:comments')->name('discussions.reply');
+        Route::post('/discussions/{discussion}/resolve', [DiscussionController::class, 'resolve'])->name('discussions.resolve');
 
         Route::prefix('companies/{company}')->group(function () {
             Route::get('/', [CompanyDashboardController::class, 'show'])->name('companies.dashboard');
