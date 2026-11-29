@@ -33,7 +33,7 @@
         $sections
     ));
     $companies = $user->isGroupLevel()
-        ? \App\Models\Company::active()->orderBy('name')->get(['id', 'name', 'code', 'color'])
+        ? \App\Models\Company::active()->orderBy('name')->get(['id', 'name', 'code', 'color', 'in_group_total'])
         : collect();
     $currentCompany = request()->route('company');
 @endphp
@@ -85,6 +85,7 @@
                         ])>
                             <span class="size-2.5 rounded-full shrink-0" style="background: {{ $c->color }}"></span>
                             <span class="truncate">{{ $c->name }}</span>
+                            @unless ($c->in_group_total)<span class="ml-auto badge-muted !px-1.5 !py-0.5 !text-[9px]" title="Headquarters: not in group totals">HQ</span>@endunless
                         </a>
                     </li>
                 @endforeach

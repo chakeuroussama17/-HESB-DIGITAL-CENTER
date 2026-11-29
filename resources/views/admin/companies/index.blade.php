@@ -25,7 +25,10 @@
                         </td>
                         <td class="td font-mono text-xs">{{ $c->code }}</td>
                         <td class="td">{{ $c->users_count }}</td>
-                        <td class="td">@if ($c->is_active)<span class="badge-good">Active</span>@else<span class="badge-muted">Inactive</span>@endif</td>
+                        <td class="td">
+                            @if ($c->is_active)<span class="badge-good">Active</span>@else<span class="badge-muted">Inactive</span>@endif
+                            @unless ($c->in_group_total)<span class="badge-brand ml-1" title="Not included in group totals">HQ · excluded from group</span>@endunless
+                        </td>
                         <td class="td !pr-[22px] text-right whitespace-nowrap">
                             <a href="{{ route('group.companies.dashboard', $c) }}" class="btn-ghost !h-8 !px-3">Dashboard</a>
                             <a href="{{ route('admin.companies.edit', $c) }}" class="btn-ghost !h-8 !px-3">Edit</a>

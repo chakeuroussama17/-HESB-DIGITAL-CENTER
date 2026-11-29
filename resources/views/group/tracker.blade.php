@@ -32,6 +32,7 @@
         <header class="px-[22px] pt-[22px] pb-3">
             <h3 class="text-lg font-bold">{{ $monthName }}</h3>
             <p class="text-sm text-ink-muted">A = actual, F = forecast. A week counts as submitted once Revenue is filled in.</p>
+            <x-group-scope-note class="mt-2" />
         </header>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">

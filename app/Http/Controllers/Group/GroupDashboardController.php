@@ -16,7 +16,7 @@ class GroupDashboardController extends Controller
     {
         $this->authorize('view-group');
         $year = $this->year($request);
-        $companies = Company::active()->orderBy('name')->get();
+        $companies = Company::inGroup()->orderBy('name')->get();
 
         $data = $performance->dashboard($companies, $year);
         $scoreboard = $companies->map(fn (Company $c) => $performance->headline($c, $year))

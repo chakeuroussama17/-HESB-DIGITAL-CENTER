@@ -17,6 +17,7 @@ class CompanyRequest extends FormRequest
         $this->merge([
             'code' => strtoupper(trim((string) $this->input('code'))),
             'is_active' => $this->boolean('is_active'),
+            'in_group_total' => $this->boolean('in_group_total'),
         ]);
     }
 
@@ -29,6 +30,7 @@ class CompanyRequest extends FormRequest
             'code' => ['required', 'string', 'max:20', 'regex:/^[A-Z0-9_-]+$/', Rule::unique('companies', 'code')->ignore($id)],
             'color' => ['required', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'is_active' => ['boolean'],
+            'in_group_total' => ['boolean'],
         ];
     }
 }

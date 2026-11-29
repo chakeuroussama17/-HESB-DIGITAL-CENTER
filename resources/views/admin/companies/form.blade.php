@@ -25,6 +25,13 @@
             <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $company->is_active)) class="size-4 accent-brand-300">
             Active. Inactive companies disappear from dashboards and their users cannot sign in. Data is kept.
         </label>
+        <label class="flex items-start gap-3 text-sm cursor-pointer">
+            <input type="hidden" name="in_group_total" value="0">
+            <input type="checkbox" name="in_group_total" value="1" @checked(old('in_group_total', $company->in_group_total ?? true)) class="size-4 mt-0.5 accent-brand-300">
+            <span>Include in group totals.
+                <span class="block text-xs text-ink-muted">Untick for HESB headquarters: it keeps its own dashboard but is left out of the group dashboard, scoreboard, comparison, submission tracker and group export.</span>
+            </span>
+        </label>
         <div class="flex gap-3 pt-2">
             <button class="btn-primary">{{ $company->exists ? 'Save changes' : 'Add company' }}</button>
             <a href="{{ route('admin.companies.index') }}" class="btn-ghost">Cancel</a>

@@ -47,7 +47,8 @@ class SampleDataSeeder extends Seeder
         $lines = FinancialLine::standard()->where('type', 'input')->pluck('id', 'code');
         $now = now();
 
-        foreach (Company::orderBy('id')->get() as $ci => $company) {
+        // Headquarters (not in group totals) has no production data to simulate.
+        foreach (Company::where('in_group_total', true)->orderBy('id')->get() as $ci => $company) {
             $rng = new Randomizer(new Mt19937(1000 + $ci));
             $base = self::SCALE[$company->code] ?? 3000;
             $amp = [];

@@ -57,7 +57,7 @@ final class ExportService
     /** Group summary: YTD vs AMP for every active company plus the group total. */
     public function summary(int $year): array
     {
-        $companies = Company::active()->orderBy('name')->get();
+        $companies = Company::inGroup()->orderBy('name')->get();
         $row = fn (string $name, array $k) => [
             $name,
             $k['total_revenue']['actual'], $k['total_revenue']['amp'], $k['total_revenue']['pct'],
@@ -70,7 +70,8 @@ final class ExportService
         $rows[] = $row('HESB Group', $this->performance->dashboard($companies, $year)['kpis']);
 
         return [
-            'title' => "Group performance YTD {$year} (RM '000)",
+            'title' => "Group performance YTD {$year} (RM '000)"
+                .(($hq = Company::excludedFromGroup())->isNotEmpty() ? ' · excludes '.$hq->pluck('name')->join(', ') : ''),
             'headers' => ['Company', 'Revenue', 'Revenue AMP', 'Revenue % AMP', 'Gross Profit', 'GP AMP', 'GP % AMP', 'PBT', 'PBT AMP', 'PBT % AMP', 'GM %', 'GM % AMP'],
             'numeric' => range(1, 11),
             'rows' => $rows,

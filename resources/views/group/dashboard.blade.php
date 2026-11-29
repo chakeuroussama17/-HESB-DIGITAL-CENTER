@@ -23,6 +23,7 @@
                     @if (auth()->user()->isCeo())
                         <span class="badge bg-white/15 text-white"><x-icon name="eye" class="size-3.5" /> Read-only</span>
                     @endif
+                    <x-group-scope-note tone="banner" />
                 </div>
             </div>
             <div class="ml-auto">@include('dashboard.partials.year-picker')</div>

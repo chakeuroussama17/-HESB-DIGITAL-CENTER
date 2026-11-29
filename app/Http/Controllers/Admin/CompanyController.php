@@ -46,7 +46,7 @@ class CompanyController extends Controller
     public function update(CompanyRequest $request, Company $company): RedirectResponse
     {
         $this->authorize('update', $company);
-        $before = $company->only(['name', 'code', 'color', 'is_active']);
+        $before = $company->only(['name', 'code', 'color', 'is_active', 'in_group_total']);
         $company->update($request->validated());
         AuditLog::record('company.updated', $company, [
             'company_id' => $company->id, 'old' => json_encode($before), 'new' => json_encode($company->only(array_keys($before))),

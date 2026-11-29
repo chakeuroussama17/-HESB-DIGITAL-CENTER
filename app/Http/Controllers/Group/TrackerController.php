@@ -26,7 +26,7 @@ class TrackerController extends Controller
         $month = (int) $request->query('month', $year === $today->year ? $today->month : 12);
         $month = max(1, min(12, $month));
 
-        $companies = Company::active()->orderBy('name')->get();
+        $companies = Company::inGroup()->orderBy('name')->get();
         $revenueId = FinancialLine::standard()->where('code', 'revenue')->value('id');
         $window = collect(Week::window($today))->slice(1)->map(fn ($w) => "{$w['year']}-{$w['month']}-{$w['week']}")->all();
 

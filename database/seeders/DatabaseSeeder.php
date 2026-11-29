@@ -16,14 +16,19 @@ class DatabaseSeeder extends Seeder
         ['PHN Industry', 'PHN', '#9F7AEA'],
         ['HICOM-Teck See', 'HTS', '#ED8936'],
         ['HICOM Engineering', 'HENG', '#F56565'],
+        // Headquarters: own dashboard, but excluded from group totals (no production).
+        ['HESB', 'HESB', '#718096', false],
     ];
 
     public function run(): void
     {
         $this->call(FinancialLineSeeder::class);
 
-        foreach (self::COMPANIES as [$name, $code, $color]) {
-            $company = Company::updateOrCreate(['code' => $code], ['name' => $name, 'color' => $color, 'is_active' => true]);
+        foreach (self::COMPANIES as $row) {
+            [$name, $code, $color] = $row;
+            $company = Company::updateOrCreate(['code' => $code], [
+                'name' => $name, 'color' => $color, 'is_active' => true, 'in_group_total' => $row[3] ?? true,
+            ]);
 
             User::updateOrCreate(['email' => Str::lower($code).'@hesb.test'], [
                 'name' => "{$name} Finance",

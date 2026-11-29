@@ -25,7 +25,10 @@
             </div>
         </div>
         <button class="btn-primary">Apply</button>
-        <p class="ml-auto text-xs text-ink-muted max-w-xs">{{ $month ? 'Full-month AMP for '.$months[$month].'.' : 'YTD compares with AMP for finished weeks only.' }}</p>
+        <div class="ml-auto flex flex-col items-end gap-1.5">
+            <x-group-scope-note />
+            <p class="text-xs text-ink-muted max-w-xs text-right">{{ $month ? 'Full-month AMP for '.$months[$month].'.' : 'YTD compares with AMP for finished weeks only.' }}</p>
+        </div>
     </form>
 
     <section class="mt-6 card !p-0 overflow-hidden">

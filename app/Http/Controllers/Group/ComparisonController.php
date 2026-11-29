@@ -22,7 +22,7 @@ class ComparisonController extends Controller
         $metric = $request->query('metric', 'total_revenue');
         $metric = array_key_exists($metric, PerformanceService::METRICS) ? $metric : 'total_revenue';
 
-        $rows = Company::active()->orderBy('name')->get()->map(function (Company $c) use ($performance, $year, $month) {
+        $rows = Company::inGroup()->orderBy('name')->get()->map(function (Company $c) use ($performance, $year, $month) {
             $h = $performance->headline($c, $year);
             $metrics = [];
             foreach (array_keys(PerformanceService::METRICS) as $code) {

@@ -22,11 +22,12 @@ class SeederTest extends TestCase
         $this->travelTo('2026-11-16 09:00');
         $this->seed();
 
-        $this->assertSame(5, Company::count());
+        $this->assertSame(6, Company::count()); // 5 subsidiaries + HESB HQ
+        $this->assertSame(5, Company::inGroup()->count());
         $this->assertSame(14, FinancialLine::standard()->count());
         $this->assertSame(1, User::where('role', Role::Admin)->count());
         $this->assertSame(1, User::where('role', Role::Ceo)->count());
-        $this->assertSame(5, User::where('role', Role::CompanyUser)->whereNotNull('company_id')->count());
+        $this->assertSame(6, User::where('role', Role::CompanyUser)->whereNotNull('company_id')->count());
 
         // 5 companies × 12 months × 10 input lines
         $this->assertSame(600, AmpTarget::where('year', 2026)->count());
@@ -44,7 +45,7 @@ class SeederTest extends TestCase
 
         // Seeding twice is idempotent.
         $this->seed();
-        $this->assertSame(5, Company::count());
+        $this->assertSame(6, Company::count());
         $this->assertSame(600, AmpTarget::where('year', 2026)->count());
     }
 }
