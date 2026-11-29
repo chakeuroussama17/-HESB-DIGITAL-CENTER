@@ -24,3 +24,13 @@ document.addEventListener('submit', (e) => {
     const msg = e.target.dataset?.confirm;
     if (msg && !window.confirm(msg)) e.preventDefault();
 });
+
+// Account menu (<details>): close on outside click or Escape.
+document.addEventListener('click', (e) => {
+    document.querySelectorAll('[data-account-menu][open]').forEach((menu) => {
+        if (!menu.contains(e.target)) menu.removeAttribute('open');
+    });
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll('[data-account-menu][open]').forEach((m) => m.removeAttribute('open'));
+});

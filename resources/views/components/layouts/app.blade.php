@@ -45,15 +45,34 @@
                         <x-icon name="sun" class="size-4 hidden dark:block" />
                         <x-icon name="moon" class="size-4 dark:hidden" />
                     </button>
-                    <div class="hidden sm:flex items-center gap-3 pl-3 border-l border-line">
-                        <div class="text-right leading-tight">
-                            <p class="text-xs font-bold">{{ $user->name }}</p>
-                            <p class="text-[11px] text-ink-muted">{{ $user->company?->name ?? $user->role->label() }}</p>
+                    {{-- Account menu: always visible, so Sign out is one click away on any screen --}}
+                    <details class="relative pl-3 border-l border-line" data-account-menu>
+                        <summary class="list-none flex items-center gap-3 cursor-pointer rounded-control select-none [&::-webkit-details-marker]:hidden"
+                                 aria-label="Account menu for {{ $user->name }}">
+                            <span class="hidden sm:block text-right leading-tight">
+                                <span class="block text-xs font-bold">{{ $user->name }}</span>
+                                <span class="block text-[11px] text-ink-muted">{{ $user->company?->name ?? $user->role->label() }}</span>
+                            </span>
+                            <span class="grid place-items-center size-9 rounded-control bg-brand-300 text-white text-xs font-bold">
+                                {{ \Illuminate\Support\Str::of($user->name)->explode(' ')->take(2)->map(fn ($p) => mb_substr($p, 0, 1))->join('') }}
+                            </span>
+                            <x-icon name="chevron-down" class="size-3.5 text-ink-muted" />
+                        </summary>
+                        <div class="absolute right-0 mt-2 w-60 card !p-2 shadow-pop z-50" role="menu">
+                            <div class="px-3 py-2 border-b border-line mb-1">
+                                <p class="text-sm font-bold truncate">{{ $user->name }}</p>
+                                <p class="text-xs text-ink-muted truncate">{{ $user->email }}</p>
+                                <p class="mt-1 text-[11px] text-ink-muted">{{ $user->role->label() }}{{ $user->company ? ' · '.$user->company->name : '' }}</p>
+                            </div>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" role="menuitem"
+                                        class="w-full flex items-center gap-2 rounded-control px-3 py-2 text-sm font-bold text-bad hover:bg-bad/10 cursor-pointer">
+                                    <x-icon name="logout" class="size-4" /> Sign out
+                                </button>
+                            </form>
                         </div>
-                        <span class="grid place-items-center size-9 rounded-control bg-brand-300 text-white text-xs font-bold">
-                            {{ \Illuminate\Support\Str::of($user->name)->explode(' ')->take(2)->map(fn ($p) => mb_substr($p, 0, 1))->join('') }}
-                        </span>
-                    </div>
+                    </details>
                 </div>
             </div>
         </header>

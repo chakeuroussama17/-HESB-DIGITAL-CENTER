@@ -4,7 +4,7 @@
     "name": "money"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CX1I5W1D.css",
+    "file": "assets/app-CaKesnoM.css",
     "name": "app",
     "names": [
       "app.css"
@@ -22,7 +22,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BUMOnANl.js",
+    "file": "assets/app-5bVyz6Hg.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

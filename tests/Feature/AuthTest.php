@@ -128,4 +128,16 @@ class AuthTest extends TestCase
             ->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertSee('name="_token"', false);
     }
+
+    #[Test]
+    public function every_page_has_a_sign_out_in_the_header_account_menu(): void
+    {
+        $w = $this->world();
+        foreach ([[$w['admin'], '/group'], [$w['ceo'], '/group/compare'], [$w['userA'], '/dashboard']] as [$user, $uri]) {
+            $html = $this->actingAs($user)->get($uri)->assertOk()->getContent();
+            $menu = substr($html, strpos($html, 'data-account-menu'), 3000);
+            $this->assertStringContainsString('action="'.route('logout').'"', $menu, "No header sign-out on {$uri}");
+            $this->assertStringContainsString('Sign out', $menu);
+        }
+    }
 }
