@@ -376,6 +376,9 @@ final class EntryWorkbook
             FinancialCalculator::COST_OF_SALES => '='.$sum(LineGroup::CostOfSales),
             FinancialCalculator::GROSS_PROFIT => "={$col}{$rowOf[FinancialCalculator::TOTAL_REVENUE]}-{$col}{$rowOf[FinancialCalculator::COST_OF_SALES]}",
             FinancialCalculator::PBT => "={$col}{$rowOf[FinancialCalculator::GROSS_PROFIT]}-".$sum(LineGroup::Opex).'+'.$sum(LineGroup::OtherIncome).'-'.$sum(LineGroup::Finance),
+            FinancialCalculator::EBITDA => isset($rowOf[FinancialCalculator::TOTAL_DEPRECIATION]) 
+                ? "={$col}{$rowOf[FinancialCalculator::PBT]}+".$sum(LineGroup::Finance)."+{$col}{$rowOf[FinancialCalculator::TOTAL_DEPRECIATION]}"
+                : '',
             default => '',
         };
     }

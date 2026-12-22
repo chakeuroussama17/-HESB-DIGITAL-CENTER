@@ -10,7 +10,7 @@
         <div class="relative flex flex-wrap items-end gap-6">
             <div>
                 <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-200">HESB Group · consolidated</p>
-                <h2 class="mt-1 text-2xl sm:text-3xl font-bold">{{ $companies->count() }} companies, one view</h2>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold">One view</h2>
                 <p class="mt-2 text-sm text-white/70">Performance {{ $year }} · as of {{ $asOf->subDay()->format('j M Y') }} · RM '000</p>
                 <div class="mt-3 flex flex-wrap gap-2">
                     <span class="badge {{ $pending ? 'bg-warn/30' : 'bg-good/30' }} text-white">
@@ -23,7 +23,6 @@
                     @if (auth()->user()->isCeo())
                         <span class="badge bg-white/15 text-white"><x-icon name="eye" class="size-3.5" /> Read-only</span>
                     @endif
-                    <x-group-scope-note tone="banner" />
                 </div>
             </div>
             <div class="ml-auto">@include('dashboard.partials.year-picker')</div>

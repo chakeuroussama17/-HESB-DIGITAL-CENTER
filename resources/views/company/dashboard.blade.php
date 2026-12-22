@@ -27,7 +27,7 @@
                     {{ $user->isCompanyUser() ? 'Welcome back, '.\Illuminate\Support\Str::before($user->name, ' ') : 'Company drill-down' }}
                 </p>
                 <h2 class="mt-1 text-2xl sm:text-3xl font-bold flex items-center gap-3">
-                    <x-company-logo :company="$company" size="lg" class="shadow-card" />{{ $company->name }}
+                    <x-company-logo :company="$company" size="xl" class="shadow-card" />{{ $company->name }}
                 </h2>
                 <p class="mt-2 text-sm text-white/70">
                     Performance {{ $year }} · as of {{ $asOf->subDay()->format('j M Y') }} · RM '000
@@ -52,10 +52,10 @@
 
     {{-- Gauges --}}
     <section class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key figures">
-        <x-gauge :kpi="$kpis['total_revenue']" icon="chart" :discuss-url="$discuss('total_revenue')" />
-        <x-gauge :kpi="$kpis['gross_profit']" icon="scale" :discuss-url="$discuss('gross_profit')" />
-        <x-gauge :kpi="$kpis['pbt']" icon="trend-up" :discuss-url="$discuss('pbt')" />
-        <x-gauge :kpi="$kpis['ebitda']" icon="target" :discuss-url="$discuss('ebitda')" />
+        <x-gauge :kpi="$kpis['total_revenue']" icon="chart" :discuss-url="$discuss('total_revenue')" :company="$company" />
+        <x-gauge :kpi="$kpis['gross_profit']" icon="scale" :discuss-url="$discuss('gross_profit')" :company="$company" />
+        <x-gauge :kpi="$kpis['pbt']" icon="trend-up" :discuss-url="$discuss('pbt')" :company="$company" />
+        <x-gauge :kpi="$kpis['ebitda']" icon="target" :discuss-url="$discuss('ebitda')" :company="$company" />
     </section>
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">

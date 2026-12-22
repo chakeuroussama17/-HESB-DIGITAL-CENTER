@@ -52,12 +52,20 @@ export function computeDerived(def, values) {
     let any = false;
     for (const [code, group] of Object.entries(def.inputs)) {
         const v = values[code];
-        if (v !== null && v !== undefined) { any = true; groups[group]?.push(v); }
+        if (v !== null && v !== undefined) {
+            any = true;
+            if (group !== 'ungrouped') {
+                groups[group]?.push(v);
+            }
+        }
     }
-    if (!any) return { total_revenue: null, cost_of_sales: null, gross_profit: null, pbt: null };
+    if (!any) return { total_revenue: null, cost_of_sales: null, gross_profit: null, pbt: null, ebitda: null };
     const s = (g) => groups[g].reduce((a, b) => a + b, 0n);
     const revenue = s('revenue');
     const cos = s('cost_of_sales');
     const gp = revenue - cos;
-    return { total_revenue: revenue, cost_of_sales: cos, gross_profit: gp, pbt: gp - s('opex') + s('other') - s('finance') };
+    const pbt = gp - s('opex') + s('other') - s('finance');
+    const totalDepreciation = values['total_depreciation_amortization'] ?? null;
+    const ebitda = totalDepreciation !== null ? pbt + s('finance') + totalDepreciation : null;
+    return { total_revenue: revenue, cost_of_sales: cos, gross_profit: gp, pbt: pbt, ebitda: ebitda };
 }

@@ -33,10 +33,13 @@ final class FinancialCalculator
 
     public const EBITDA = 'ebitda';
 
-    /** Line code of Depreciation & Amortisation, added back for EBITDA. */
+    /** Line code of Depreciation & Amortisation in Cost of Sales. */
     public const DEPRECIATION = 'depreciation';
+    
+    /** Line code of Total Depreciation & Amortisation for EBITDA calculation. */
+    public const TOTAL_DEPRECIATION = 'total_depreciation_amortization';
 
-    public const DERIVED = [self::TOTAL_REVENUE, self::COST_OF_SALES, self::GROSS_PROFIT, self::PBT];
+    public const DERIVED = [self::TOTAL_REVENUE, self::COST_OF_SALES, self::GROSS_PROFIT, self::PBT, self::EBITDA];
 
     /** Display treatment of derived rows: which are presented as deductions. */
     public const DERIVED_IS_COST = [
@@ -44,6 +47,7 @@ final class FinancialCalculator
         self::COST_OF_SALES => true,
         self::GROSS_PROFIT => false,
         self::PBT => false,
+        self::EBITDA => false,
     ];
 
     /**
@@ -73,7 +77,7 @@ final class FinancialCalculator
         }
 
         if (! $anyValue) {
-            return $result + array_fill_keys(self::DERIVED, null) + [self::EBITDA => null];
+            return $result + array_fill_keys(self::DERIVED, null);
         }
 
         $revenue = Money::add(...$groups[LineGroup::Revenue->value]);
@@ -83,13 +87,14 @@ final class FinancialCalculator
         $other = Money::add(...$groups[LineGroup::OtherIncome->value]);
         $finance = Money::add(...$groups[LineGroup::Finance->value]);
         $pbt = Money::sub(Money::add(Money::sub($gp, $opex), $other), $finance);
+        $ebitda = Money::add($pbt, $finance, $values[self::TOTAL_DEPRECIATION] ?? null);
 
         return $result + [
             self::TOTAL_REVENUE => $revenue,
             self::COST_OF_SALES => $cos,
             self::GROSS_PROFIT => $gp,
             self::PBT => $pbt,
-            self::EBITDA => Money::add($pbt, $finance, $values[self::DEPRECIATION] ?? null),
+            self::EBITDA => $ebitda,
         ];
     }
 
@@ -150,8 +155,10 @@ final class FinancialCalculator
         $inputs = [];
         foreach ($lines as $line) {
             [$code, $type, $group] = $this->describe($line);
-            if ($type === LineType::Input && $group !== null) {
-                $inputs[$code] = $group->value;
+            if ($type === LineType::Input) {
+                // Include all input lines; those with groups go to their group,
+                // those without (like total_depreciation_amortization) get a special marker
+                $inputs[$code] = $group ? $group->value : 'ungrouped';
             }
         }
 

@@ -97,7 +97,6 @@
                         ])>
                             <x-company-logo :company="$c" size="xs" />
                             <span class="truncate">{{ $c->name }}</span>
-                            @unless ($c->in_group_total)<span class="ml-auto badge-muted !px-1.5 !py-0.5 !text-[9px]" title="Headquarters: not in group totals">HQ</span>@endunless
                         </a>
                     </li>
                 @endforeach

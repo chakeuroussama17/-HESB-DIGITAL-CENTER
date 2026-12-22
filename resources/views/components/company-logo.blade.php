@@ -9,8 +9,8 @@
         'xs' => 'h-5 w-8 p-0.5 rounded-[5px] text-[8px]',
         'sm' => 'h-7 w-10 p-0.5 rounded-md text-[10px]',
         'md' => 'h-10 w-14 p-1 rounded-control text-xs',
-        'lg' => 'h-14 w-20 p-1.5 rounded-control text-sm',
-        'xl' => 'h-20 w-28 p-2 rounded-card text-base',
+        'lg' => 'h-16 w-20 p-1.5 rounded-control text-sm',
+        'xl' => 'h-24 w-28 p-2 rounded-card text-base',
     ][$size] ?? 'h-7 w-10 p-0.5 rounded-md text-[10px]';
     $url = $company->logoUrl();
 @endphp
@@ -18,7 +18,7 @@
       @unless ($url) style="background: {{ $company->color }}" @endunless
       title="{{ $company->name }}">
     @if ($url)
-        <img src="{{ $url }}" alt="{{ $company->name }} logo" class="max-h-full max-w-full object-contain" loading="lazy" decoding="async">
+        <img src="{{ $url }}" alt="{{ $company->name }} logo" class="max-h-full max-w-full object-contain mx-auto" loading="lazy" decoding="async">
     @else
         <span aria-hidden="true">{{ $company->initials() }}</span><span class="sr-only">{{ $company->name }}</span>
     @endif

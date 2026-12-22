@@ -1,13 +1,22 @@
-@props(['kpi', 'icon' => 'chart', 'discussUrl' => null])
+@props(['kpi', 'icon' => 'chart', 'discussUrl' => null, 'company' => null])
 @php
     use App\Support\Money;
+
+    // Check if this company needs values divided by 1000 for display only
+    $needsDivision = $company && in_array($company->code, ['HENG', 'HMECH', 'EXEDY', 'YAMAHA']);
+    $divideBy = $needsDivision ? '1000' : '1';
+    
+    $displayValue = function($v) use ($divideBy) {
+        if ($v === null) return null;
+        return $divideBy === '1000' ? bcadd(bcdiv($v, '1000', 2), '0', 0) : $v; // divide and round to integer
+    };
 
     $pct = $kpi['pct'] !== null ? (float) $kpi['pct'] : null;   // display only
     $fill = $pct === null ? 0 : max(0, min(100, $pct));
     $status = $kpi['status'];
     $stroke = match ($status) { 'good' => '#48BB78', 'near' => '#ED8936', 'bad' => '#E53E3E', default => '#A0AEC0' };
     $tone = match ($status) { 'good' => 'text-good', 'near' => 'text-warn', 'bad' => 'text-bad', default => 'text-ink-muted' };
-    $fmt = fn ($v) => $kpi['isPercent'] ? ($v === null ? '–' : $v.'%') : Money::format($v);
+    $fmt = fn ($v) => $kpi['isPercent'] ? ($v === null ? '–' : $v.'%') : Money::format($displayValue($v));
     $delta = $kpi['delta'];
     // A plan of zero or a loss (common for PBT) has no meaningful '% of AMP':
     // show the gap to plan instead and colour the whole arc by status.
@@ -37,7 +46,7 @@
         <div class="absolute inset-x-0 bottom-0 text-center">
             <p class="text-2xl font-bold tabular {{ $tone }}">
                 @if ($noRatio)
-                    {{ Money::cmp($delta, '0') >= 0 ? '+' : '' }}{{ $kpi['isPercent'] ? $delta : Money::format($delta) }}
+                    {{ Money::cmp($delta, '0') >= 0 ? '+' : '' }}{{ $kpi['isPercent'] ? $delta : Money::format($displayValue($delta)) }}
                 @else
                     {{ $pct === null ? '–' : $kpi['pct'].'%' }}
                 @endif
@@ -57,7 +66,7 @@
                 <p class="font-bold text-ink-muted">–</p>
             @else
                 <p class="font-bold tabular {{ $tone }}">
-                    {{ Money::cmp($delta, '0') >= 0 ? '+' : '' }}{{ $kpi['isPercent'] ? $delta.' pts' : Money::format($delta) }}
+                    {{ Money::cmp($delta, '0') >= 0 ? '+' : '' }}{{ $kpi['isPercent'] ? $delta.' pts' : Money::format($displayValue($delta)) }}
                 </p>
             @endif
         </div>
